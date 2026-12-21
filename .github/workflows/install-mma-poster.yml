@@ -1,0 +1,27 @@
+name: Install HD MMA poster
+on:
+  push:
+    paths:
+      - .github/workflows/install-mma-poster.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download approved poster
+        env:
+          POSTER_URL: "https://d2jqrm6oza8nb6.cloudfront.net/datasets/fd5a07a7-cc9d-40db-984c-0320efbefefb.png?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiNTVhZDk1OGRhNTIzYjAwNyIsImJ1Y2tldCI6InJ1bndheS1kYXRhc2V0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Nzk4NjU3M30.Hw3WgyBwg7oYbuEoFOKqH2h-xLOSQ-O_ZNv1gQdoHsk"
+        run: |
+          curl -fL --retry 3 "$POSTER_URL" -o mma-poster.png
+          file mma-poster.png
+          test "$(wc -c < mma-poster.png)" -gt 100000
+      - name: Commit HD poster
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add mma-poster.png
+          git commit -m "Add original HD MMA poster" || exit 0
+          git push

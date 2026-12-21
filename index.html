@@ -24,10 +24,10 @@ body:after{width:min(52vw,600px);height:min(52vw,600px);right:-16%;bottom:-20%;b
 
 /* MMA poster applied to actual page background (not a hidden negative-z layer) */
 html{min-height:100%;background:#080713}
-body{min-height:100vh;background:linear-gradient(180deg,rgba(6,7,17,.24),rgba(6,7,17,.70)),url("mma-poster.png") center top / 100% auto no-repeat!important}
+body{min-height:100vh;background:linear-gradient(180deg,rgba(6,7,17,.24),rgba(6,7,17,.70)),url("https://raw.githubusercontent.com/karan-x23/Fitforg/main/mma-poster.png") center top / 100% auto no-repeat!important}
 body::before{display:none!important}
 @media(max-width:650px){body{background-size:100% auto!important;background-position:center 0!important;background-attachment:scroll!important;background-color:#080713!important}main{background:linear-gradient(180deg,transparent 0,rgba(8,7,19,.2) 260px,#080713 760px)}}
-:root{--mma-poster:url("mma-poster.png")}
+:root{--mma-poster:url("https://raw.githubusercontent.com/karan-x23/Fitforg/main/mma-poster.png")}
 
 /* Mobile poster has its own uncluttered stage; no text or faces under the header. */
 @media(max-width:650px){body{background-image:none!important;background:#080713!important}main{background:none!important}main::before{content:"";display:block;height:clamp(210px,57vw,350px);margin:-22px -18px 16px;background-image:linear-gradient(180deg,rgba(7,8,18,.04),rgba(7,8,18,.12)),var(--mma-poster);background-repeat:no-repeat;background-position:center;background-size:contain;border-bottom:1px solid #ffffff22}header.top{background:#100d1e;border-radius:15px;padding:12px;margin-top:0}.welcome{margin-top:18px}}
